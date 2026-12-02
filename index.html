@@ -1,0 +1,373 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#eaf3ff">
+    <title>Weatherly | Ultimate Weather Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+
+    <div class="weather-background" id="weatherBackground">
+        <div class="weather-effects" id="weatherEffects"></div>
+        <div class="background-overlay"></div>
+    </div>
+
+    <div class="app-container">
+
+        <header class="main-header">
+            <a href="#" class="logo">
+                <span class="logo-icon"><i class="fa-solid fa-cloud-sun"></i></span>
+                <span>Weather<span class="logo-highlight">ly</span></span>
+            </a>
+
+            <nav class="header-actions">
+                <button class="icon-btn" id="locationButton" title="Current Location">
+                    <i class="fa-solid fa-location-crosshairs"></i>
+                </button>
+
+                <div class="theme-wrapper">
+                    <button class="icon-btn" id="themeButton" title="Choose Theme">
+                        <i class="fa-solid fa-palette"></i>
+                    </button>
+
+                    <div class="theme-panel" id="themePanel">
+                        <h3>Choose Your Theme</h3>
+                        <div class="theme-options">
+                            <button class="theme-option active" data-theme="ocean" aria-label="Ocean theme">
+                                <span class="theme-color ocean"></span>Ocean
+                            </button>
+                            <button class="theme-option" data-theme="sunset" aria-label="Sunset theme">
+                                <span class="theme-color sunset"></span>Sunset
+                            </button>
+                            <button class="theme-option" data-theme="forest" aria-label="Forest theme">
+                                <span class="theme-color forest"></span>Forest
+                            </button>
+                            <button class="theme-option" data-theme="lavender" aria-label="Lavender theme">
+                                <span class="theme-color lavender"></span>Lavender
+                            </button>
+                            <button class="theme-option" data-theme="rose" aria-label="Rose theme">
+                                <span class="theme-color rose"></span>Rose
+                            </button>
+                            <button class="theme-option" data-theme="midnight" aria-label="Midnight theme">
+                                <span class="theme-color midnight"></span>Midnight
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <main>
+
+            <section class="hero-section">
+                <div class="hero-heading">
+                    <span class="section-eyebrow">YOUR PERSONAL WEATHER COMPANION</span>
+                    <h1>Discover Your <span>Weather</span></h1>
+                    <p>Real-time weather updates, forecasts and everything about your sky.</p>
+                </div>
+
+                <form class="search-form" id="searchForm">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="cityInput" placeholder="Search city, town or village..." autocomplete="off">
+                    <button type="submit" id="searchButton">Search <i class="fa-solid fa-arrow-right"></i></button>
+                    <div class="city-suggestions" id="citySuggestions"></div>
+                </form>
+
+                <p class="search-error" id="searchError"></p>
+
+                <div class="recent-searches" id="recentSearches">
+                    <span>Recent:</span>
+                    <div id="recentCities"></div>
+                </div>
+            </section>
+
+            <section class="current-weather section-card" id="currentWeather">
+                <div class="current-weather-top">
+                    <div class="location-info">
+                        <span class="live-indicator"></span>
+                        <span>LIVE WEATHER</span>
+                    </div>
+                    <div class="current-date" id="currentDate">--</div>
+                </div>
+
+                <div class="current-weather-content">
+                    <div class="current-weather-left">
+                        <p class="weather-location" id="cityName">Search a city</p>
+                        <p class="weather-country" id="countryName">Discover the weather around you</p>
+                        <p class="weather-country parent-location" id="parentLocation"></p>
+
+                        <div class="temperature-row">
+                            <h2 id="temperature">--°</h2>
+                            <div class="temperature-unit">C</div>
+                        </div>
+
+                        <p class="weather-condition" id="weatherCondition">Waiting for weather data</p>
+
+                        <div class="feels-like">
+                            <i class="fa-solid fa-temperature-half"></i>
+                            Feels like <span id="mainFeelsLike">--°</span>
+                        </div>
+                    </div>
+
+                    <div class="current-weather-right">
+                        <div class="main-weather-icon" id="mainWeatherIcon">
+                            <i class="fa-solid fa-cloud-sun"></i>
+                        </div>
+                        <p class="weather-description" id="weatherDescription">Weather condition</p>
+                        <div class="high-low">
+                            <span><i class="fa-solid fa-arrow-up"></i> <span id="todayHigh">--°</span></span>
+                            <span><i class="fa-solid fa-arrow-down"></i> <span id="todayLow">--°</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="weather-location-details">
+                    <span><i class="fa-solid fa-location-dot"></i> Lat: <b id="latitude">--</b></span>
+                    <span>Lon: <b id="longitude">--</b></span>
+                    <span><i class="fa-regular fa-clock"></i> Local time: <b id="localTime">--:--</b></span>
+                </div>
+            </section>
+
+            <section class="hourly-section section-card">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-eyebrow">HOUR BY HOUR</span>
+                        <h2>Hourly Forecast</h2>
+                    </div>
+                    <span class="section-tag">Next 24 Hours</span>
+                </div>
+
+                <div class="hourly-scroll-wrapper">
+                    <button class="scroll-btn scroll-left" id="hourlyScrollLeft" aria-label="Scroll left">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+
+                    <div class="hourly-forecast" id="hourlyForecast">
+                        <div class="hourly-placeholder">Hourly forecast will appear here.</div>
+                    </div>
+
+                    <button class="scroll-btn scroll-right" id="hourlyScrollRight" aria-label="Scroll right">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </section>
+
+            <section class="weekly-section section-card">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-eyebrow">PLAN YOUR WEEK</span>
+                        <h2>7-Day Forecast</h2>
+                    </div>
+                    <span class="section-tag">Weekly Outlook</span>
+                </div>
+
+                <div class="weekly-forecast" id="weeklyForecast">
+                    <div class="weekly-placeholder">Your weekly forecast will appear here.</div>
+                </div>
+            </section>
+
+            <section class="weather-details-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-eyebrow">WEATHER AT A GLANCE</span>
+                        <h2>Weather Details</h2>
+                    </div>
+                    <span class="section-tag">Live Conditions</span>
+                </div>
+
+                <div class="details-grid">
+
+                    <article class="detail-card">
+                        <div class="detail-icon humidity-icon"><i class="fa-solid fa-droplet"></i></div>
+                        <p>Humidity</p>
+                        <h3 id="humidity">--%</h3>
+                        <span>Air moisture</span>
+                    </article>
+
+                    <article class="detail-card">
+                        <div class="detail-icon wind-icon"><i class="fa-solid fa-wind"></i></div>
+                        <p>Wind Speed</p>
+                        <h3 id="windSpeed">-- <small>km/h</small></h3>
+                        <span>Current wind</span>
+                    </article>
+
+                    <article class="detail-card">
+                        <div class="detail-icon feels-icon"><i class="fa-solid fa-temperature-half"></i></div>
+                        <p>Feels Like</p>
+                        <h3 id="feelsLike">--°</h3>
+                        <span>Perceived temperature</span>
+                    </article>
+
+                    <article class="detail-card">
+                        <div class="detail-icon uv-icon"><i class="fa-solid fa-sun"></i></div>
+                        <p>UV Index</p>
+                        <h3 id="uvIndex">--</h3>
+                        <span id="uvDescription">UV intensity</span>
+                    </article>
+
+                    <article class="detail-card">
+                        <div class="detail-icon pressure-icon"><i class="fa-solid fa-gauge-high"></i></div>
+                        <p>Pressure</p>
+                        <h3 id="pressure">-- <small>hPa</small></h3>
+                        <span>Atmospheric pressure</span>
+                    </article>
+
+                    <article class="detail-card">
+                        <div class="detail-icon visibility-icon"><i class="fa-solid fa-eye"></i></div>
+                        <p>Visibility</p>
+                        <h3 id="visibility">-- <small>km</small></h3>
+                        <span>Viewing distance</span>
+                    </article>
+
+                </div>
+            </section>
+
+            <section class="sun-moon-section section-card">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-eyebrow">THE SKY ABOVE YOU</span>
+                        <h2>Sun & Moon</h2>
+                    </div>
+                    <span class="section-tag">Daily Astronomy</span>
+                </div>
+
+                <div class="sun-moon-grid">
+
+                    <article class="astronomy-card sun-card">
+                        <div class="astronomy-title">
+                            <div class="astronomy-icon"><i class="fa-solid fa-sun"></i></div>
+                            <div>
+                                <h3>Sunrise & Sunset</h3>
+                                <p>Daily sunlight timings</p>
+                            </div>
+                        </div>
+
+                        <div class="astronomy-times">
+                            <div class="astronomy-time">
+                                <i class="fa-solid fa-sunrise"></i>
+                                <span>Sunrise</span>
+                                <strong id="sunrise">--:--</strong>
+                            </div>
+
+                            <div class="astronomy-time">
+                                <i class="fa-solid fa-sunset"></i>
+                                <span>Sunset</span>
+                                <strong id="sunset">--:--</strong>
+                            </div>
+                        </div>
+
+                        <div class="sun-progress">
+                            <div class="sun-progress-track">
+                                <div class="sun-progress-fill" id="sunProgressFill"></div>
+                            </div>
+                            <p id="daylightDuration">Daylight duration: --</p>
+                        </div>
+                    </article>
+
+                    <article class="astronomy-card moon-card">
+                        <div class="astronomy-title">
+                            <div class="astronomy-icon"><i class="fa-solid fa-moon"></i></div>
+                            <div>
+                                <h3>Moonrise & Moonset</h3>
+                                <p>Daily moon timings</p>
+                            </div>
+                        </div>
+
+                        <div class="astronomy-times">
+                            <div class="astronomy-time">
+                                <i class="fa-solid fa-moon"></i>
+                                <span>Moonrise</span>
+                                <strong id="moonrise">--:--</strong>
+                            </div>
+
+                            <div class="astronomy-time">
+                                <i class="fa-solid fa-moon"></i>
+                                <span>Moonset</span>
+                                <strong id="moonset">--:--</strong>
+                            </div>
+                        </div>
+
+                        <div class="moon-phase">
+                            <span>Moon Phase</span>
+                            <strong id="moonPhase">--</strong>
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+
+            <section class="lifestyle-section section-card">
+                <div class="lifestyle-heading">
+                    <div class="lifestyle-icon"><i class="fa-solid fa-leaf"></i></div>
+                    <div>
+                        <span class="section-eyebrow">MAKE THE MOST OF YOUR DAY</span>
+                        <h2>Weather & Lifestyle Tips</h2>
+                        <p>Smart suggestions based on your local weather.</p>
+                    </div>
+                </div>
+
+                <div class="lifestyle-grid" id="lifestyleTips">
+                    <article class="tip-card">
+                        <i class="fa-solid fa-glass-water"></i>
+                        <h3>Stay Hydrated</h3>
+                        <p>Weather-based hydration tips will appear here.</p>
+                    </article>
+
+                    <article class="tip-card">
+                        <i class="fa-solid fa-shirt"></i>
+                        <h3>Dress Smart</h3>
+                        <p>Get clothing suggestions based on temperature.</p>
+                    </article>
+
+                    <article class="tip-card">
+                        <i class="fa-solid fa-person-walking"></i>
+                        <h3>Outdoor Activities</h3>
+                        <p>Discover the best time for outdoor activities.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="weather-summary section-card">
+                <div class="summary-icon"><i class="fa-solid fa-cloud-sun"></i></div>
+                <div>
+                    <span class="section-eyebrow">YOUR DAILY WEATHER STORY</span>
+                    <h2>Weather Summary</h2>
+                    <p id="weatherSummary">Search for a city to get your personalized weather summary.</p>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="main-footer">
+            <a href="#" class="logo footer-logo">
+                <i class="fa-solid fa-cloud-sun"></i>
+                Weather<span class="logo-highlight">ly</span>
+            </a>
+            <p>Made for every moment, under every sky.</p>
+            <span>© 2026 Weatherly. All rights reserved.</span>
+        </footer>
+
+    </div>
+
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <h3>Checking the Sky...</h3>
+            <p>Getting your latest weather updates.</p>
+        </div>
+    </div>
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
